@@ -1,4 +1,4 @@
-package com.velia.velia.user.data
+package com.velia.velia.user.data.repository
 
 import com.velia.velia.user.domain.model.CreationUser
 import com.velia.velia.user.domain.model.User
