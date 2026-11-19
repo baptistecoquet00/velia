@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+.kotlin/
+
+# Outils locaux (non versionnés)
+.claude/
+CLAUDE.md
+CLAUDE.local.md
