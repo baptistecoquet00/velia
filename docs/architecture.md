@@ -33,7 +33,7 @@ Chaque feature a toujours les trois mêmes dossiers :
 
 Règles de dépendance :
 - `ui` → `domain` → `data` (dans la feature) ; `core` ne dépend d'aucune feature.
-- Une feature peut lire le `domain/model` d'une autre feature (ex. `transfer` affiche un `Account`), jamais son `data` ni son `ui`.
+- Une feature peut utiliser le `domain/model` et le `XxxRepository` (interface `data`) d'une autre feature : `account` lit les opérations via `OperationRepository`, `transfer` lit les comptes via `AccountRepository`. Jamais son `ui`.
 - Les composables `XxxContent` ne reçoivent que des valeurs et des lambdas : prévisualisables, testables, sans ViewModel.
 
 ## StateFlow métier
