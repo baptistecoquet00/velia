@@ -45,7 +45,7 @@ interface CardStateFlow { val card: StateFlow<Card?> }
 
 interface MutableCardStateFlow : CardStateFlow {
     fun set(card: Card)
-    fun toggleSansContact()
+    fun toggleContactless()
     fun asCardStateFlow(): CardStateFlow = ReadOnlyCardStateFlow(this)
 }
 
@@ -53,6 +53,8 @@ private class ReadOnlyCardStateFlow(d: CardStateFlow) : CardStateFlow by d
 private class CardStateFlowImpl : MutableCardStateFlow { /* MutableStateFlow privé + update { } */ }
 fun mutableCardStateFlow(): MutableCardStateFlow = CardStateFlowImpl()
 ```
+
+Tout le code (classes, fonctions, variables, champs JSON) est en anglais ; seuls les textes affichés sont en français. Aucun commentaire dans le code.
 
 Les règles métier (validation d'un code à 6 chiffres, montant d'un virement, calcul du budget…) vivent dans le domaine (stateflow ou use case), pas dans le composable.
 

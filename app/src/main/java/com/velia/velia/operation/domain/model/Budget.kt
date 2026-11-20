@@ -4,9 +4,9 @@ import java.math.BigDecimal
 import java.time.YearMonth
 
 data class Budget(
-    val mois: YearMonth,
-    val plafondMensuel: BigDecimal,
+    val month: YearMonth,
+    val monthlyLimit: BigDecimal,
     val categories: List<BudgetCategory>,
 )
 
-data class BudgetCategory(val categorie: String, val plafond: BigDecimal)
+data class BudgetCategory(val category: String, val limit: BigDecimal)

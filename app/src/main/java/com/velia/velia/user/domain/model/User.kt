@@ -4,11 +4,11 @@ import java.time.LocalDate
 
 data class User(
     val id: Int,
-    val nom: String,
-    val prenom: String,
-    val idClient: String,
+    val lastName: String,
+    val firstName: String,
+    val clientId: String,
     val email: String,
-    val telephone: String,
-    val dateNaissance: LocalDate,
-    val statut: String,
+    val phone: String,
+    val birthDate: LocalDate,
+    val status: String,
 )

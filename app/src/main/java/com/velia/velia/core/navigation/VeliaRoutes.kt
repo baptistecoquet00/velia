@@ -17,9 +17,9 @@ object VeliaRoutes {
     const val PROFILE = "profile"
     const val BUDGET = "budget"
     const val NOTIFICATIONS = "notifications"
-    const val TRANSFER_CONFIRMATION = "transfer/confirmation/{virementId}"
+    const val TRANSFER_CONFIRMATION = "transfer/confirmation/{transferId}"
 
-    fun transferConfirmation(virementId: Int) = "transfer/confirmation/$virementId"
+    fun transferConfirmation(transferId: Int) = "transfer/confirmation/$transferId"
 }
 
 enum class VeliaTab(val route: String, val label: String, val icon: ImageVector) {

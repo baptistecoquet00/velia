@@ -12,10 +12,10 @@ data class OperationDto(
     val id: Int,
     val fromAccountId: Int?,
     val toAccountId: Int?,
-    val nom: String,
-    val categorie: String,
-    val libelle: String,
-    val montant: BigDecimal,
+    val name: String,
+    val category: String,
+    val label: String,
+    val amount: BigDecimal,
     val type: String,
     val date: String,
 )
@@ -24,19 +24,19 @@ fun OperationDto.toDomain() = Operation(
     id = id,
     fromAccountId = fromAccountId,
     toAccountId = toAccountId,
-    nom = nom,
-    categorie = categorie,
-    libelle = libelle,
-    montant = montant,
+    name = name,
+    category = category,
+    label = label,
+    amount = amount,
     type = OperationType.valueOf(type),
     date = date.toLocalDateTime(),
 )
 
-data class BudgetDto(val mois: String, val plafondMensuel: BigDecimal, val categories: List<BudgetCategoryDto>)
-data class BudgetCategoryDto(val categorie: String, val plafond: BigDecimal)
+data class BudgetDto(val month: String, val monthlyLimit: BigDecimal, val categories: List<BudgetCategoryDto>)
+data class BudgetCategoryDto(val category: String, val limit: BigDecimal)
 
 fun BudgetDto.toDomain() = Budget(
-    mois = YearMonth.parse(mois),
-    plafondMensuel = plafondMensuel,
-    categories = categories.map { BudgetCategory(it.categorie, it.plafond) },
+    month = YearMonth.parse(month),
+    monthlyLimit = monthlyLimit,
+    categories = categories.map { BudgetCategory(it.category, it.limit) },
 )

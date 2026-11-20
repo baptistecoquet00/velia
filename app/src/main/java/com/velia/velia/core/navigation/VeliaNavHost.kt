@@ -71,10 +71,10 @@ fun VeliaNavHost(navController: NavHostController = rememberNavController()) {
                 }
                 composable(
                     VeliaRoutes.TRANSFER_CONFIRMATION,
-                    arguments = listOf(navArgument("virementId") { type = NavType.IntType }),
+                    arguments = listOf(navArgument("transferId") { type = NavType.IntType }),
                 ) { entry ->
                     TransferConfirmationRoute(
-                        virementId = entry.arguments?.getInt("virementId") ?: 0,
+                        transferId = entry.arguments?.getInt("transferId") ?: 0,
                         onBackHome = {
                             navController.navigate(VeliaRoutes.HOME) {
                                 popUpTo(VeliaRoutes.HOME) { inclusive = true }

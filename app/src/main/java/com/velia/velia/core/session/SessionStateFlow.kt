@@ -4,7 +4,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-data class Session(val userId: Int, val prenom: String, val nom: String)
+data class Session(val userId: Int, val firstName: String, val lastName: String)
 
 interface SessionStateFlow {
     val session: StateFlow<Session?>

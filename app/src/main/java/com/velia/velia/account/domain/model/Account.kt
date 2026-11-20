@@ -3,15 +3,15 @@ package com.velia.velia.account.domain.model
 import java.math.BigDecimal
 import java.time.LocalDate
 
-enum class TypeAccount { COURANT, EPARGNE }
+enum class AccountType { CHECKING, SAVINGS }
 
 data class Account(
     val id: Int,
     val ownerId: Int,
-    val libelle: String,
+    val label: String,
     val iban: String,
-    val soldeTotal: BigDecimal,
+    val balance: BigDecimal,
     val openDate: LocalDate,
-    val type: TypeAccount,
-    val decouvertAutorise: BigDecimal?,
+    val type: AccountType,
+    val overdraftLimit: BigDecimal?,
 )

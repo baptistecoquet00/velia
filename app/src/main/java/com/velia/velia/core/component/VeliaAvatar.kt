@@ -20,8 +20,8 @@ import com.velia.velia.core.theme.PurpleVelia
 
 @Composable
 fun VeliaAvatar(
-    prenom: String,
-    nom: String,
+    firstName: String,
+    lastName: String,
     modifier: Modifier = Modifier,
     size: Dp = 48.dp,
     background: Color = PurpleSoftVelia,
@@ -32,12 +32,12 @@ fun VeliaAvatar(
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = initials(prenom, nom),
+            text = initials(firstName, lastName),
             color = contentColor,
             style = TextStyle(fontFamily = Manrope, fontWeight = FontWeight.ExtraBold, fontSize = (size.value * 0.34f).sp),
         )
     }
 }
 
-fun initials(prenom: String, nom: String): String =
-    (prenom.take(1) + nom.take(1)).uppercase()
+fun initials(firstName: String, lastName: String): String =
+    (firstName.take(1) + lastName.take(1)).uppercase()

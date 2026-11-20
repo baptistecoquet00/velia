@@ -1,28 +1,28 @@
 package com.velia.velia.account.data
 
 import com.velia.velia.account.domain.model.Account
-import com.velia.velia.account.domain.model.TypeAccount
+import com.velia.velia.account.domain.model.AccountType
 import com.velia.velia.core.format.toLocalDate
 import java.math.BigDecimal
 
 data class AccountDto(
     val id: Int,
     val ownerId: Int,
-    val libelle: String,
+    val label: String,
     val iban: String,
-    val soldeTotal: BigDecimal,
+    val balance: BigDecimal,
     val openDate: String,
     val type: String,
-    val decouvertAutorise: BigDecimal?,
+    val overdraftLimit: BigDecimal?,
 )
 
 fun AccountDto.toDomain() = Account(
     id = id,
     ownerId = ownerId,
-    libelle = libelle,
+    label = label,
     iban = iban,
-    soldeTotal = soldeTotal,
+    balance = balance,
     openDate = openDate.toLocalDate(),
-    type = TypeAccount.valueOf(type),
-    decouvertAutorise = decouvertAutorise,
+    type = AccountType.valueOf(type),
+    overdraftLimit = overdraftLimit,
 )
