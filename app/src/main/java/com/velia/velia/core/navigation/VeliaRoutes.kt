@@ -22,7 +22,6 @@ object VeliaRoutes {
     fun transferConfirmation(virementId: Int) = "transfer/confirmation/$virementId"
 }
 
-/** Les 5 onglets fixes de la barre de navigation (écrans 2 à 6). */
 enum class VeliaTab(val route: String, val label: String, val icon: ImageVector) {
     HOME(VeliaRoutes.HOME, "Accueil", Icons.Rounded.Home),
     CARDS(VeliaRoutes.CARDS, "Cartes", Icons.Rounded.CreditCard),

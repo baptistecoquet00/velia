@@ -44,7 +44,6 @@ fun VeliaNavHost(navController: NavHostController = rememberNavController()) {
     Scaffold(
         bottomBar = { if (currentTab != null) VeliaBottomBar(currentTab, selectTab) },
     ) { innerPadding ->
-        // Les en-têtes gèrent eux-mêmes la barre d'état : on ne garde que le padding du bas.
         Box(Modifier.fillMaxSize().padding(bottom = innerPadding.calculateBottomPadding()).consumeWindowInsets(innerPadding)) {
             NavHost(navController = navController, startDestination = VeliaRoutes.LOGIN) {
                 composable(VeliaRoutes.LOGIN) {

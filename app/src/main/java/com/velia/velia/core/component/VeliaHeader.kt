@@ -34,7 +34,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.velia.velia.core.theme.VeliaTheme
 
-/** En-tête violet en dégradé, arrondi en bas : commun à tous les écrans. */
 @Composable
 fun VeliaHeader(
     modifier: Modifier = Modifier,
@@ -57,7 +56,6 @@ fun VeliaHeader(
     }
 }
 
-/** Ligne de titre d'en-tête : bouton retour optionnel, titre, actions à droite. */
 @Composable
 fun VeliaHeaderTitle(
     title: String,
@@ -82,7 +80,6 @@ fun VeliaHeaderTitle(
     }
 }
 
-/** Bouton rond translucide (44 dp) posé sur l'en-tête. */
 @Composable
 fun VeliaHeaderIconButton(icon: ImageVector, contentDescription: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     IconButton(

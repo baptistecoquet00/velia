@@ -29,7 +29,6 @@ import com.velia.velia.core.theme.VeliaTheme
 
 private val ButtonShape = RoundedCornerShape(16.dp)
 
-/** Bouton principal : 56 dp, coins arrondis, fond dégradé violet, texte blanc. */
 @Composable
 fun VeliaPrimaryButton(
     text: String,
@@ -66,7 +65,6 @@ fun VeliaPrimaryButton(
     }
 }
 
-/** Bouton secondaire : 56 dp, fond blanc, bordure claire, icône optionnelle. */
 @Composable
 fun VeliaSecondaryButton(
     text: String,

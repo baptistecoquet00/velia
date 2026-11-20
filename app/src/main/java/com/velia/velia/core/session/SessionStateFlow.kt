@@ -4,7 +4,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** Utilisateur connecté, partagé entre les features (seul l'id circule, chaque feature charge ses données). */
 data class Session(val userId: Int, val prenom: String, val nom: String)
 
 interface SessionStateFlow {

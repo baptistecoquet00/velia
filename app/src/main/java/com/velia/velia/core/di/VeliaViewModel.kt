@@ -8,10 +8,6 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.velia.velia.VeliaApplication
 
-/**
- * Récupère un ViewModel construit à partir de l'[AppContainer].
- * Usage : `val vm = veliaViewModel { container -> CardViewModel(CardRepository(container.retrofit)) }`
- */
 @Composable
 inline fun <reified VM : ViewModel> veliaViewModel(
     key: String? = null,

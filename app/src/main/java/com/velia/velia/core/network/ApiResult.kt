@@ -4,7 +4,6 @@ import retrofit2.HttpException
 import java.io.IOException
 import kotlin.coroutines.cancellation.CancellationException
 
-/** Exécute un appel réseau et traduit les erreurs en message lisible pour l'utilisateur. */
 suspend fun <T> safeApiCall(block: suspend () -> T): Result<T> = try {
     Result.success(block())
 } catch (e: CancellationException) {

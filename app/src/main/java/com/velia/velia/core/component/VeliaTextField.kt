@@ -21,7 +21,6 @@ import com.velia.velia.core.theme.InkSecondaryVelia
 import com.velia.velia.core.theme.OrangeVelia
 import com.velia.velia.core.theme.PurpleVelia
 
-/** Champ de saisie de la charte : libellé au-dessus, 52 dp, coins 14 dp, bordure violette au focus. */
 @Composable
 fun VeliaTextField(
     label: String,

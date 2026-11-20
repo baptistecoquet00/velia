@@ -1,6 +1,5 @@
 package com.velia.velia.core.ui
 
-/** État de chargement générique d'un écran alimenté par le réseau. */
 sealed interface LoadState<out T> {
     data object Loading : LoadState<Nothing>
     data class Error(val message: String) : LoadState<Nothing>

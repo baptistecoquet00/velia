@@ -17,5 +17,4 @@ data class Virement(
     val date: LocalDateTime,
 )
 
-/** Destinataire possible d'un virement (un autre client Velia). */
 data class Beneficiaire(val userId: Int, val nom: String, val prenom: String, val iban: String)

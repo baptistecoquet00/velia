@@ -6,7 +6,6 @@ import com.velia.velia.operation.domain.model.Operation
 import com.velia.velia.operation.domain.model.OperationType
 
 interface OperationRepository {
-    /** Opérations du compte, de la plus récente à la plus ancienne. */
     suspend fun getOperations(accountId: Int, type: OperationType? = null, query: String? = null): Result<List<Operation>>
     suspend fun getBudget(userId: Int): Result<Budget>
 }

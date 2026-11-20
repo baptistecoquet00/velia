@@ -18,7 +18,6 @@ import com.velia.velia.core.theme.Manrope
 import com.velia.velia.core.theme.PurpleSoftVelia
 import com.velia.velia.core.theme.PurpleVelia
 
-/** Pastille ronde avec initiales ("CM"). */
 @Composable
 fun VeliaAvatar(
     prenom: String,

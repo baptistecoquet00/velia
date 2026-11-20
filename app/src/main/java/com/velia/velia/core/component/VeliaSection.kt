@@ -18,7 +18,6 @@ import com.velia.velia.core.theme.InkVelia
 import com.velia.velia.core.theme.PurpleVelia
 import java.math.BigDecimal
 
-/** Titre de section avec lien optionnel à droite ("Mes comptes" … "Tout voir"). */
 @Composable
 fun VeliaSectionHeader(
     title: String,
@@ -36,7 +35,6 @@ fun VeliaSectionHeader(
     }
 }
 
-/** Montant signé : crédits "+" en vert, débits "−" en couleur de texte. */
 @Composable
 fun VeliaAmountText(amount: BigDecimal, modifier: Modifier = Modifier) {
     Text(

@@ -4,7 +4,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 
-// L'identité Velia est fixe : pas de couleurs dynamiques ni de thème sombre pour l'instant.
 private val VeliaColorScheme = lightColorScheme(
     primary = PurpleVelia,
     onPrimary = White,
