@@ -27,7 +27,7 @@ Chaque feature a toujours les trois mêmes dossiers :
 
 | Dossier | Contenu |
 |---|---|
-| `data/` | `XxxApi` (interface Retrofit), `XxxDto` + mapper `toDomain()`, `XxxRepository` (interface) et `RemoteXxxRepository` (implémentation) |
+| `data/` | `XxxApi` (interface Retrofit), `XxxDto` + mapper `toDomain()`, `XxxRepository.kt` (interface) et `RemoteXxxRepository.kt` (implémentation), chacun dans son propre fichier |
 | `domain/` | `model/` (data classes et enums métier), `stateflow/` (état métier observable), `usecase/` (une classe par action, `operator fun invoke`) |
 | `ui/` | `XxxRoute` (point d'entrée appelé par la navigation), `XxxViewModel`, `component/` (composables sans état : `XxxContent` + morceaux), previews |
 
