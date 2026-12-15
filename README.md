@@ -12,7 +12,8 @@ Application bancaire mobile en Kotlin et Jetpack Compose : connexion, accueil, c
    Il écoute sur le port 3000. L'émulateur Android le joint via `http://10.0.2.2:3000/`.
    Lancé dans WSL, il répond au navigateur du PC mais pas à l'émulateur : le relais de ports WSL renvoie des réponses vides.
 2. Ouvrir le projet dans Android Studio et lancer la configuration `app` sur un émulateur.
-3. Se connecter avec l'identifiant client `0482193755` et le code secret `123456`.
+3. Au premier lancement, accepter la demande d'accès aux appareils à proximité : depuis Android 17, c'est la permission `ACCESS_LOCAL_NETWORK` qui autorise l'app à joindre le mock sur `10.0.2.2`. Sans elle, les requêtes partent en timeout (« Serveur injoignable »).
+4. Se connecter avec l'identifiant client `0482193755` et le code secret `123456`.
 
 ## Documentation
 
