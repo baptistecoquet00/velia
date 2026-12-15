@@ -2,7 +2,6 @@ package com.velia.velia.card
 
 import com.velia.velia.card.data.CardPatchBody
 import com.velia.velia.card.domain.model.CardBlockedException
-import com.velia.velia.card.domain.model.NoCardException
 import com.velia.velia.card.domain.model.PaymentOption
 import com.velia.velia.card.domain.model.usageRatio
 import com.velia.velia.card.domain.stateflow.mutableCardStateFlow
@@ -36,12 +35,14 @@ class CardUseCasesTest {
     }
 
     @Test
-    fun `get card fails when the user has no card`() = runTest {
+    fun `get card succeeds with no card when the user has none`() = runTest {
+        state.set(sampleCard())
         repository.cards = emptyList()
 
         val result = GetCardUseCase(repository, state)(userId = 1)
 
-        assertTrue(result.exceptionOrNull() is NoCardException)
+        assertTrue(result.isSuccess)
+        assertNull(result.getOrNull())
         assertNull(state.card.value)
     }
 

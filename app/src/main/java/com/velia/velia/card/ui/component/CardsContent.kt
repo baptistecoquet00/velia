@@ -64,13 +64,15 @@ fun CardsContent(
             when (val card = state.card) {
                 LoadState.Loading -> VeliaLoading()
                 is LoadState.Error -> VeliaError(card.message, onRetry)
-                is LoadState.Success -> CardDetails(
-                    card = card.data,
-                    onBlockClick = onBlockClick,
-                    onSettingsClick = onSettingsClick,
-                    onRevealCode = onRevealCode,
-                    onPaymentOptionChange = onPaymentOptionChange,
-                )
+                is LoadState.Success -> card.data?.let {
+                    CardDetails(
+                        card = it,
+                        onBlockClick = onBlockClick,
+                        onSettingsClick = onSettingsClick,
+                        onRevealCode = onRevealCode,
+                        onPaymentOptionChange = onPaymentOptionChange,
+                    )
+                } ?: CardsEmptyState(onOrderCard = onAddCard, modifier = Modifier.overlapAbove(CardOverlap))
             }
         }
         SnackbarHost(snackbarHostState, Modifier.align(Alignment.BottomCenter))

@@ -23,7 +23,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 data class CardUiState(
-    val card: LoadState<Card> = LoadState.Loading,
+    val card: LoadState<Card?> = LoadState.Loading,
     val dialog: CardDialog? = null,
 )
 
@@ -63,6 +63,7 @@ class CardViewModel(
             card = when {
                 load is LoadState.Error -> load
                 card != null -> LoadState.Success(card)
+                load is LoadState.Success -> LoadState.Success(null)
                 else -> LoadState.Loading
             },
             dialog = when (kind) {
