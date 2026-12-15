@@ -47,7 +47,6 @@ fun ProfileRoute(onOpenNotifications: () -> Unit, onLoggedOut: () -> Unit) {
             onSecurity = comingSoon,
             onOpenNotifications = onOpenNotifications,
             onNotificationsChange = vm::onNotificationsChange,
-            onFaceIdChange = vm::onFaceIdChange,
             onLogout = {
                 vm.logout()
                 onLoggedOut()

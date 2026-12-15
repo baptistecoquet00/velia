@@ -62,9 +62,6 @@ class ProfileViewModel(
         mutableProfile.setNotifications(enabled)
     }
 
-    fun onFaceIdChange(enabled: Boolean) {
-        mutableProfile.setFaceId(enabled)
-    }
 
     fun logout() {
         mutableProfile.clear()

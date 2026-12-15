@@ -42,7 +42,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.velia.velia.core.component.VeliaHeader
 import com.velia.velia.core.component.VeliaPrimaryButton
-import com.velia.velia.core.component.VeliaSecondaryButton
 import com.velia.velia.core.component.VeliaTextField
 import com.velia.velia.core.theme.InkSecondaryVelia
 import com.velia.velia.core.theme.MutedVelia
@@ -64,7 +63,6 @@ fun LoginContent(
     onRememberMeChange: (Boolean) -> Unit,
     onForgotCode: () -> Unit,
     onSubmit: () -> Unit,
-    onFaceId: () -> Unit,
     onOpenAccount: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -110,21 +108,13 @@ fun LoginContent(
                     if (error != null) {
                         LoginError(error)
                     }
-                    Column(verticalArrangement = Arrangement.spacedBy(20.dp), modifier = Modifier.padding(top = 8.dp)) {
-                        VeliaPrimaryButton(
-                            text = "Se connecter",
-                            onClick = onSubmit,
-                            enabled = form.canSubmit,
-                            loading = submitting,
-                        )
-                        VeliaSecondaryButton(
-                            text = "Connexion avec Face ID",
-                            onClick = onFaceId,
-                            leadingIcon = {
-                                Icon(UserIcons.FaceId, contentDescription = null, tint = PurpleVelia, modifier = Modifier.size(22.dp))
-                            },
-                        )
-                    }
+                    VeliaPrimaryButton(
+                        text = "Se connecter",
+                        onClick = onSubmit,
+                        enabled = form.canSubmit,
+                        loading = submitting,
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
                 }
                 Spacer(Modifier.weight(1f).heightIn(min = 24.dp))
                 Row(
@@ -239,7 +229,6 @@ private fun LoginContentPreview() {
             onRememberMeChange = {},
             onForgotCode = {},
             onSubmit = {},
-            onFaceId = {},
             onOpenAccount = {},
         )
     }
@@ -258,7 +247,6 @@ private fun LoginContentErrorPreview() {
             onRememberMeChange = {},
             onForgotCode = {},
             onSubmit = {},
-            onFaceId = {},
             onOpenAccount = {},
         )
     }

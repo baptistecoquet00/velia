@@ -75,7 +75,6 @@ fun ProfileContent(
     onSecurity: () -> Unit,
     onOpenNotifications: () -> Unit,
     onNotificationsChange: (Boolean) -> Unit,
-    onFaceIdChange: (Boolean) -> Unit,
     onLogout: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -106,14 +105,6 @@ fun ProfileContent(
                             checked = preferences.notifications,
                             onCheckedChange = onNotificationsChange,
                             onClick = onOpenNotifications,
-                            divider = true,
-                        )
-                        ProfileSwitchRow(
-                            icon = UserIcons.FaceId,
-                            title = "Connexion Face ID",
-                            checked = preferences.faceId,
-                            onCheckedChange = onFaceIdChange,
-                            onClick = { onFaceIdChange(!preferences.faceId) },
                             divider = false,
                         )
                     }
@@ -296,7 +287,6 @@ private fun ProfilePreview(user: LoadState<User>) {
             onSecurity = {},
             onOpenNotifications = {},
             onNotificationsChange = {},
-            onFaceIdChange = {},
             onLogout = {},
         )
     }

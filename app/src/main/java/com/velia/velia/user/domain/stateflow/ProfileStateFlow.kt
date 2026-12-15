@@ -15,7 +15,6 @@ interface ProfileStateFlow {
 interface MutableProfileStateFlow : ProfileStateFlow {
     fun set(user: User)
     fun setNotifications(enabled: Boolean)
-    fun setFaceId(enabled: Boolean)
     fun clear()
     fun asProfileStateFlow(): ProfileStateFlow = ReadOnlyProfileStateFlow(this)
 }
@@ -36,9 +35,6 @@ private class ProfileStateFlowImpl(initial: ProfilePreferences) : MutableProfile
         _preferences.update { it.copy(notifications = enabled) }
     }
 
-    override fun setFaceId(enabled: Boolean) {
-        _preferences.update { it.copy(faceId = enabled) }
-    }
 
     override fun clear() {
         _user.value = null

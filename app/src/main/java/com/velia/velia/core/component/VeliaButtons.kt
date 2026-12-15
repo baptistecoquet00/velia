@@ -95,7 +95,7 @@ private fun VeliaButtonsPreview() {
         androidx.compose.foundation.layout.Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             VeliaPrimaryButton("Se connecter", {})
             VeliaPrimaryButton("Se connecter", {}, loading = true)
-            VeliaSecondaryButton("Connexion avec Face ID", {})
+            VeliaSecondaryButton("Ouvrir un compte", {})
         }
     }
 }

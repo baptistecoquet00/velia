@@ -54,7 +54,6 @@ fun LoginRoute(onLoggedIn: () -> Unit, onOpenAccount: () -> Unit) {
             onRememberMeChange = vm::onRememberMeChange,
             onForgotCode = comingSoon,
             onSubmit = vm::submit,
-            onFaceId = comingSoon,
             onOpenAccount = onOpenAccount,
         )
         SnackbarHost(snackbarHostState, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
