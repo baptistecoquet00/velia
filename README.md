@@ -1,5 +1,8 @@
 # Velia
 
+COQUET Baptiste
+DANTHON Paulyn
+
 Application bancaire mobile en Kotlin et Jetpack Compose : connexion, accueil, carte, virement, historique, profil, budget et notifications.
 
 ## Lancer le projet
